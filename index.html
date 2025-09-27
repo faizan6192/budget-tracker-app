@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Tracker</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="container">
+    <h1>My Budget Tracker 📊</h1>
+
+    <!-- Budget Summary -->
+    <header class="summary">
+      <div class="summary-box">
+        <h2>Monthly Budget</h2>
+        <p>$<span id="monthly-budget">2000.00</span></p>
+      </div>
+      <div class="summary-box">
+        <h2>Total Spent</h2>
+        <p>$<span id="total-spent">0.00</span></p>
+      </div>
+      <div class="summary-box">
+        <h2>Remaining</h2>
+        <p>$<span id="remaining-budget">2000.00</span></p>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Prediction Section -->
+    <section class="prediction">
+      <p id="prediction-message">Enter some expenses to see your forecast!</p>
+    </section>
+
+    <!-- Add Expense Form -->
+    <section class="transaction-form">
+      <h2>Add New Expense</h2>
+      <form id="add-expense-form">
+        <input type="text" id="description" placeholder="Description" required>
+        <input type="number" id="amount" placeholder="Amount" min="0.01" step="0.01" required>
+        <select id="category">
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Rent</option>
+          <option>Shopping</option>
+          <option>Other</option>
+        </select>
+        <button type="submit">Add Expense</button>
+      </form>
+    </section>
+
+    <!-- Expense List -->
+    <section class="expense-list">
+      <h2>Your Expenses</h2>
+      <ul id="expenses"></ul>
+    </section>
+  </main>
+
+  <!-- Supabase JS -->
+  <script src="https://ajzzkyfhbpfcwtsxezff.supabase.co"></script>
+  <script src="script.js"></script>
+</body>
+</html>
